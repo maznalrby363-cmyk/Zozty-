@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حكاية Zopaida - 20 عاماً من السنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #fcf8f2;
+            --ink-color: #2c1810;
+            --accent-gold: #c59b27;
+            --rose-red: #a83244;
+            --soft-pink: #f4e3e3;
+            --shadow: 0 8px 30px rgba(44, 24, 16, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Amiri', serif;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: radial-gradient(#e6d7c3 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .balloon, .heart-fly {
+            position: absolute;
+            bottom: -100px;
+            animation: floatUp 10s infinite linear;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .music-btn {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1100;
+            background: var(--rose-red);
+            color: #fff;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+            .music-btn:hover {
+                transform: scale(1.1);
+            }
+
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-paper);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .book-cover-login {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 12px;
+            border: 2px solid var(--accent-gold);
+            box-shadow: var(--shadow);
+            max-width: 420px;
+            width: 90%;
+            position: relative;
+        }
+
+            .book-cover-login::before {
+                content: '';
+                position: absolute;
+                top: 5px;
+                left: 5px;
+                right: 5px;
+                bottom: 5px;
+                border: 1px dashed var(--accent-gold);
+                border-radius: 8px;
+                pointer-events: none;
+            }
+
+        h1.title {
+            font-family: 'Aref Ruqaa', serif;
+            color: var(--rose-red);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #666;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            background: #faf7f2;
+            outline: none;
+        }
+
+            input[type="text"]:focus {
+                border-color: var(--accent-gold);
+            }
+
+        .btn-submit {
+            background: var(--rose-red);
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.15rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Cairo', sans-serif;
+            width: 100%;
+        }
+
+            .btn-submit:hover {
+                background: #862534;
+                transform: translateY(-2px);
+            }
+
+        .error-msg {
+            color: var(--rose-red);
+            margin-top: 10px;
+            display: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+        }
+
+        #app {
+            display: none;
+            width: 100%;
+            max-width: 650px;
+            min-height: 100vh;
+            padding-bottom: 90px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page {
+            display: none;
+            padding: 25px 20px;
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+            .page.active {
+                display: block;
+            }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 650px;
+            background: #fff;
+            border-top: 1px solid #e0d5c5;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 100;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #888;
+            font-size: 0.72rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: 0.3s;
+        }
+
+            .nav-btn .icon {
+                font-size: 1.2rem;
+                margin-bottom: 2px;
+            }
+
+            .nav-btn.active {
+                color: var(--rose-red);
+                font-weight: bold;
+            }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #e8dec8;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+            .page-header h2 {
+                font-family: 'Aref Ruqaa', serif;
+                color: var(--rose-red);
+                font-size: 2.1rem;
+            }
+
+            .page-header p {
+                color: #777;
+                font-size: 1.05rem;
+            }
+
+        .memory-img-box {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+            .memory-img-box video {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+
+        .lyrics-box {
+            background: #fffdf9;
+            border: 1px dashed #e2cb9d;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            line-height: 2.1;
+            font-size: 1.15rem;
+            color: var(--ink-color);
+        }
+
+            .lyrics-box span {
+                color: var(--rose-red);
+                font-weight: bold;
+            }
+
+        .poem-container {
+            text-align: center;
+            line-height: 2.2;
+            font-size: 1.25rem;
+            color: var(--ink-color);
+            background: #fffdf9;
+            border: 2px double var(--accent-gold);
+            padding: 30px 15px;
+            border-radius: 8px;
+        }
+
+        .poem-line {
+            margin-bottom: 12px;
+            border-bottom: 1px dashed #f0e6d2;
+            padding-bottom: 8px;
+        }
+
+            .poem-line:last-child {
+                border-bottom: none;
+            }
+
+        .signature {
+            margin-top: 25px;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.4rem;
+            color: var(--rose-red);
+            text-align: left;
+            padding-left: 20px;
+        }
+
+        .cake-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .cake {
+            width: 220px;
+            height: 140px;
+            background: #f7d6c8;
+            margin: 40px auto 0;
+            border-radius: 12px 12px 0 0;
+            position: relative;
+            box-shadow: inset 0 -12px 0 #e8b4a0;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+            .cake:active {
+                transform: scale(0.98);
+            }
+
+            .cake::before {
+                content: '';
+                position: absolute;
+                top: -30px;
+                left: 25px;
+                width: 170px;
+                height: 30px;
+                background: #fff;
+                border-radius: 10px 10px 0 0;
+            }
+
+        .candles {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 16px;
+        }
+
+        .candle {
+            width: 10px;
+            height: 25px;
+            background: var(--accent-gold);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .flame {
+            width: 12px;
+            height: 15px;
+            background: orange;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -15px;
+            left: -1px;
+            box-shadow: 0 0 10px #ff9800;
+            animation: flicker 0.6s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            100% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        .cake-message {
+            margin-top: 25px;
+            padding: 16px;
+            background: #fff;
+            border-right: 4px solid var(--rose-red);
+            min-height: 65px;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            color: #333;
+            border-radius: 8px;
+        }
+
+        .chapter-card {
+            background: #fff;
+            border: 1px solid #e0d0b8;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .chapter-card:hover {
+                border-color: var(--accent-gold);
+                transform: translateX(-4px);
+            }
+
+        .chapter-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.25rem;
+            color: var(--rose-red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chapter-body {
+            display: none;
+            margin-top: 12px;
+            font-size: 1.1rem;
+            color: #444;
+            line-height: 1.8;
+            border-top: 1px dashed #eee;
+            padding-top: 10px;
+        }
+
+        .kinder-carousel {
+            position: relative;
+            text-align: center;
+        }
+
+        .kinder-card {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+            .kinder-card.current {
+                display: block;
+            }
+
+        .kinder-img-box {
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e8dec8;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 15px;
+            background: #fff;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .kinder-img-box img {
+                width: 100%;
+                height: auto;
+                display: block;
+                border-radius: 8px;
+                object-fit: cover;
+            }
+
+        .kinder-text {
+            background: #fffdfa;
+            border: 1px solid #ebdcc6;
+            border-radius: 10px;
+            padding: 18px;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--ink-color);
+            margin-bottom: 15px;
+        }
+
+        .kinder-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .ctrl-btn {
+            background: var(--rose-red);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: 'Cairo', sans-serif;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+            .ctrl-btn:hover {
+                background: #862534;
+            }
+
+        .counter-badge {
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            color: var(--accent-gold);
+            font-size: 1rem;
+        }
+
+        .reasons-list {
+            padding-right: 20px;
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+
+            .reasons-list li {
+                margin-bottom: 8px;
+                border-bottom: 1px dashed #f2ebe1;
+                padding-bottom: 6px;
+            }
+
+                .reasons-list li::marker {
+                    color: var(--rose-red);
+                    font-weight: bold;
+                }
+
+        .letter-paper {
+            background: #fffdf9;
+            padding: 30px;
+            border: 1px solid #ebdcc6;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+            line-height: 2.1;
+            font-size: 1.2rem;
+            position: relative;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- مشغل الصوت بعدة مسارات وصيغ لضمان التوافق التام -->
+    <audio id="bgMusic" loop preload="auto" playsinline>
+        <source src="music.mp3" type="audio/mpeg">
+        <source src="./music.mp3" type="audio/mp3">
+        <source src="music.ogg" type="audio/ogg">
+        <source src="music.m4a" type="audio/mp4">
+    </audio>
+    <button class="music-btn" id="musicToggleBtn" onclick="toggleMusic()" title="تشغيل / إيقاف الأغنية">🎵</button>
+
+    <!-- شاشة الدخول -->
+    <div id="login-screen">
+        <div class="book-cover-login">
+            <h1 class="title">رواية العشرين</h1>
+            <p class="subtitle">لفتح صفحات الرواية، أدخلي اليوم السعيد الذي ولدتِ فيه لتنيري الحياة</p>
+            <input type="text" id="dobInput" placeholder="اكتبي تاريخ ميلادكِ هنا...">
+            <button class="btn-submit" onclick="checkDOB()">افتح الرواية ✨</button>
+            <p class="error-msg" id="errorMsg">تاريخ الميلاد غير صحيح، ركزي يا Zopaida! ❤️</p>
+        </div>
+    </div>
+
+    <!-- التطبيق الرئيسي -->
+    <div id="app">
+
+        <!-- الصفحة 1: الذكرى الجميلة (تم وضع الفيديو هنا) -->
+        <div id="page1" class="page active">
+            <div class="page-header">
+                <h2>أجمل الذكريات 🎂❤️</h2>
+                <p>ضحكة طفولية بريئة نورت الدنيا كلها</p>
+            </div>
+            <div class="card">
+                <div class="memory-img-box">
+                    <video src="202608240120.mp4" controls autoplay muted loop></video>
+                </div>
+                <div class="lyrics-box">
+                    <span>"أنا لما حبيبتي هتكبر.. والنعمة لتاكُل الجو!"</span><br>
+                    في جمال كده الله أكبر.. يا دوب أكبر مش تحلَو ✨<br>
+                    <strong>دي في كفة والبنات في كفة.. اتولدت بسبوسة في لفة ❤️</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 2: القصيدة -->
+        <div id="page2" class="page">
+            <div class="page-header">
+                <h2>قصيدة العام العشرين</h2>
+                <p>إلى Zopaida... زهرة العمر وسناه</p>
+            </div>
+            <div class="poem-container">
+                <div class="poem-line">يا زُبيدةُ، يا بدرًا أطلَّ على الدُّجى</div>
+                <div class="poem-line">وفي طَلعتِكِ للأيّامِ معنىً من السَّنا</div>
+                <div class="poem-line">أيا زهرةَ العمرِ التي فاحَ عطرُها</div>
+                <div class="poem-line">وأصبحَ قلبي في هواها مُتيَّما</div>
+                <div class="poem-line">أتممتِ عشرينَ عامًا من العمرِ باسمةً</div>
+                <div class="poem-line">فيا مرحبًا بعامٍ زادَكِ حُسنًا ونِعما</div>
+                <div class="poem-line">عشرونَ عامًا مرّت، وأنتِ حكايةٌ</div>
+                <div class="poem-line">من الحُسنِ، والإحساسِ، والقلبِ إنْ نَمَا</div>
+                <div class="poem-line">أحبُّكِ حبًّا لا تحدُّهُ عبارةٌ</div>
+                <div class="poem-line">ولا يحتويه الشعرُ مهما قد تكلّما</div>
+                <div class="poem-line">وأحنُّ إليكِ إن غبتِ عن ناظري</div>
+                <div class="poem-line">فذكراكِ في قلبي تُقيمُ ولا تَضما</div>
+                <div class="poem-line">يا Zopaida، يا من صارَ اسمُكِ في دمي</div>
+                <div class="poem-line">وصارَ حضورُكِ في حياتي مُغنما</div>
+                <div class="poem-line">أتمنى لكِ في عامكِ العشرينِ فرحةً</div>
+                <div class="poem-line">تُضيءُ لياليكِ، وتملأُ العمرَ أنعما</div>
+                <div class="poem-line">وأن تظلَّ البسمةُ فوقَ شفاهكِ</div>
+                <div class="poem-line">ويظلَّ قلبُكِ بالسرورِ مُنعَّما</div>
+                <div class="poem-line">ومن مازِنِكِ، أبعثُ لكِ محبّتي</div>
+                <div class="poem-line">وحُبّي وحناني، وكلَّ ما في القلبِ قد نَمَا</div>
+                <div class="poem-line">فكلُّ عامٍ وأنتِ أجملُ أمنيةٍ</div>
+                <div class="poem-line">وكلُّ عامٍ وأنتِ للحبِّ مُكرَّما</div>
+                <div class="poem-line">وإن سألوا مَن كتبَ هذه الأبياتِ؟</div>
+                <div class="poem-line">فقولي: من مازِنِكِ… الذي أحبَّكِ مُغرمًا ❤️🎂</div>
+                <div class="signature">— مازِنِكِ ❤️</div>
+            </div>
+        </div>
+
+        <!-- الصفحة 3: التورتة -->
+        <div id="page3" class="page">
+            <div class="page-header">
+                <h2>تورتة العشرين 🎂</h2>
+                <p>اطفئي الشموع ثم قطعي التورتة لاكتشاف أمنيات كل قطعة!</p>
+            </div>
+            <div class="card">
+                <div class="cake-wrapper">
+                    <div class="cake" onclick="cutCake()">
+                        <div class="candles">
+                            <div class="candle" onclick="extinguishCandle(event)"><div class="flame"></div></div>
+                            <div class="candle" onclick="extinguishCandle(event)"><div class="flame"></div></div>
+                            <div class="candle" onclick="extinguishCandle(event)"><div class="flame"></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cake-message" id="cakeMsg">
+                    اضغطي على الشموع الثلاث لإطفائها أولاً، ثم قطعي التورتة بالضغط عليها 🕯️✨
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 4: الفصول -->
+        <div id="page4" class="page">
+            <div class="page-header">
+                <h2>فصول حكايتنا 📖</h2>
+                <p>اضغطي على أي فصل لقراءة تفاصيله</p>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(1)">
+                <div class="chapter-title">الفصل الأول: ميلاد النور والسنا <span>✦</span></div>
+                <div class="chapter-body" id="chap1">
+                    في 26 أغسطس أشرقت الدنيا بولادة Zopaida. كانت بداية ميلاد قصة لن تتكرر، وبداية لروح صنعت للدفء عنواناً، لتكبر وتصبح أجمل ما تراه عيناي في العشرين عاماً.
+                </div>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(2)">
+                <div class="chapter-title">الفصل الثاني: Zopaida بين السطور <span>✦</span></div>
+                <div class="chapter-body" id="chap2">
+                    اسمكِ ليس مجرد حروف، بل هو النغمة الهادئة وسط كل هذا الضجيج. لو كانت المشاعر تُباع في كتب لكان فصلك هو الأكثر سحراً وإلهاماً.
+                </div>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(3)">
+                <div class="chapter-title">الفصل الثالث: تفاصيل زوزايتي الصغيرة <span>✦</span></div>
+                <div class="chapter-body" id="chap3">
+                    ضحكتكِ التلقائية، اهتمامكِ بالروايات والكلمات الرقيقة، طريقتكِ التي تجعل كل لحظة عادية تبدو وكأنها مشهد سينمائي دافئ مليء بالحياة.
+                </div>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(4)">
+                <div class="chapter-title">الفصل الرابع: السند والملاذ الآمن <span>✦</span></div>
+                <div class="chapter-body" id="chap4">
+                    حين تضيق بي الأيام، يكفيني أن أتذكر أنكِ هنا، وأن ابتسامتكِ تفتح في قلبي ألف باب للأمل. أنتِ ملاذي وراحتي وسكينة أيامي.
+                </div>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(5)">
+                <div class="chapter-title">الفصل الخامس: مازن و Zopaida <span>✦</span></div>
+                <div class="chapter-body" id="chap5">
+                    لو سألوا عن السعادة الحقيقية، لسردت لهم حكاياتي معكِ. أنتِ لستِ فقط حبيبتي، بل أنتِ الدعوة الصادقة التي استجابها الله لي وزين بها حياتي.
+                </div>
+            </div>
+
+            <div class="chapter-card" onclick="toggleChapter(6)">
+                <div class="chapter-title">الفصل السادس: إلى الأبد وما بعد العشرين <span>✦</span></div>
+                <div class="chapter-body" id="chap6">
+                    العشرون ليست إلا البداية.. أعدكِ أن تبقى كل سنة قادمة أجمل من سابقتها، وأن أظل دائماً مازن الذي يرى فيكِ كل دنياه.
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 5: كيندر شوكولاتة -->
+        <div id="page5" class="page">
+            <div class="page-header">
+                <h2>علب كيندر Zopaida 🍫❤️</h2>
+                <p>10 علب كيندر خاصة بصاحبة أجمل ضحكة وعينين في الكون!</p>
+            </div>
+
+            <div class="card kinder-carousel">
+                <div class="kinder-card current" id="kCard1">
+                    <div class="kinder-img-box"><img src="kinder1.jpg" alt="Kinder Zopaida 1"></div>
+                    <div class="kinder-text"><strong>العلبة 1: أميرة من يومك 👑</strong><br>من وانتي صغيرة والجمال والرقة عنوانك، واليوم في عامكِ العشرين بتكبري وتزيدي حلاوة فوق حلاوتك يا Zopaida.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard2">
+                    <div class="kinder-img-box"><img src="kinder2.jpg" alt="Kinder Zopaida 2"></div>
+                    <div class="kinder-text"><strong>العلبة 2: بريق العيون الساحرة ✨</strong><br>العيون دي فيها سحر وبريق ملوش مثيل.. بريق قادر يخلي أي يوم عادي يتحول لأجمل يوم في عمري.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard3">
+                    <div class="kinder-img-box"><img src="kinder1.jpg" alt="Kinder Zopaida 3"></div>
+                    <div class="kinder-text"><strong>العلبة 3: نظرة طفولية بريئة 🌸</strong><br>النظرة دي فيها كل النقاء والطيبة اللي بتخليني أحس بالأمان، حبك جوه قلبي بيتجدد مع كل لحظة بتأمل فيها تفاصيلك.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard4">
+                    <div class="kinder-img-box"><img src="kinder2.jpg" alt="Kinder Zopaida 4"></div>
+                    <div class="kinder-text"><strong>العلبة 4: سكر العمر كله 🍬</strong><br>الكيندر والشوكولاتة كلها بتتعلم الحلاوة منك.. انتي طعم الفرحة اللي ربنا رزقني بيها يا Zopaida.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard5">
+                    <div class="kinder-img-box"><img src="kinder1.jpg" alt="Kinder Zopaida 5"></div>
+                    <div class="kinder-text"><strong>العلبة 5: قصة عشق وبطلتها ملامحك 📖</strong><br>كل سطر وكل كلمة في الرواية اتكتبت عشانك، لأن جمالك الحقيقي بيبدأ من روحك ويفيض على ملامحك.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard6">
+                    <div class="kinder-img-box"><img src="kinder2.jpg" alt="Kinder Zopaida 6"></div>
+                    <div class="kinder-text"><strong>العلبة 6: أحلى عيون كبرت وبقت ست البنات 🌷</strong><br>العشرين سنة زادوكِ وقار ورقة وحسن.. محظوظ بيكي ومحظوظ ان قلبي اختار زوزايتي الغالية.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard7">
+                    <div class="kinder-img-box"><img src="kinder1.jpg" alt="Kinder Zopaida 7"></div>
+                    <div class="kinder-text"><strong>العلبة 7: الابتسامة اللي بتداوي ❤️</strong><br>ضحكتك لما تبان الدنيا كلها بتضحك معاكي.. يارب الضحكة الحلوة دي تفضل منورة وشك طول السنين.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard8">
+                    <div class="kinder-img-box"><img src="kinder2.jpg" alt="Kinder Zopaida 8"></div>
+                    <div class="kinder-text"><strong>العلبة 8: الوردة اللي فاح عطرها 🌹</strong><br>وجودك في حياتي زي النسيم الهادي.. علبة كيندر بطعم الدفء والحنان اللي ملوش آخر.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard9">
+                    <div class="kinder-img-box"><img src="kinder1.jpg" alt="Kinder Zopaida 9"></div>
+                    <div class="kinder-text"><strong>العلبة 9: سر سعادة مازن 💫</strong><br>لو لفيت الدنيا كلها مش هلاقي حد في طيبتك ورقتك.. انتي النعمة اللي بشكر ربنا عليها كل يوم.</div>
+                </div>
+
+                <div class="kinder-card" id="kCard10">
+                    <div class="kinder-img-box"><img src="kinder2.jpg" alt="Kinder Zopaida 10"></div>
+                    <div class="kinder-text"><strong>العلبة 10: لآخر العمر ومعاكِ دائماً 🎂❤️</strong><br>كل سنة وانتي كيندر قلبي وسكره.. عقبال 100 سنة جاية واحنا سوا وفي سعادة وحب ميخلصش أبداً!</div>
+                </div>
+
+                <div class="kinder-controls">
+                    <button class="ctrl-btn" onclick="prevKinder()">السابق ⭢</button>
+                    <span class="counter-badge" id="kinderCounter">علبة 1 من 10</span>
+                    <button class="ctrl-btn" onclick="nextKinder()">⭠ التالي</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 6: 20 سبب -->
+        <div id="page6" class="page">
+            <div class="page-header">
+                <h2>20 عاماً .. 20 سبباً لعشقي لكِ ❤️</h2>
+                <p>لماذا أنتِ الأغلى والأجمل دائماً؟</p>
+            </div>
+            <div class="card">
+                <ol class="reasons-list">
+                    <li>ضحكتكِ التي تحول أي يوم باهت إلى عيد مشرق.</li>
+                    <li>قلبكِ الأبيض الصافي الذي لا يعرف سوى النقاء والطيبة.</li>
+                    <li>طريقتكِ اللطيفة في نطق الكلمات والاهتمام بأدق التفاصيل.</li>
+                    <li>عشقكِ للروايات والقصص وعالم الخيال الجميل.</li>
+                    <li>اسمكِ "Zopaida" الذي كلما تذكرته ابتسم قلبي قبل شفتي.</li>
+                    <li>أنكِ تسمعينني وتفهمينني حتى قبل أن أتكلم.</li>
+                    <li>حضوركِ الذي يملأ المكان راحة وأماناً ودفئاً.</li>
+                    <li>عيناكِ الجميلتان اللتان تحملان كل براءة العالم وسناه.</li>
+                    <li>أنكِ تجعلينني أرغب دائماً في أن أكون شخصاً أفضل لأجلك.</li>
+                    <li>عقلكِ وتفكيركِ الراقي ونضجكِ الجميل.</li>
+                    <li>دعمكِ المستمر لي وتشجيعكِ الذي لا ينقطع.</li>
+                    <li>حنيتكِ الفائقة التي تمسح أي تعب في لحظة.</li>
+                    <li>لأنكِ تشاركينني أحلامي وخططي للمستقبل.</li>
+                    <li>غيرتكِ اللطيفة واهتمامكِ بأصغر تفاصيلي.</li>
+                    <li>لأنكِ زوزايتي الوحيدة التي لا يشبهها أحد في الكون.</li>
+                    <li>صبركِ وطاقتكِ الإيجابية التي تزرع الفرح حولي.</li>
+                    <li>لأن وجودكِ في حياتي كان أعظم وأجمل نقطة تحول.</li>
+                    <li>عشرون عاماً اكتملت بكِ حسناً وبهاءً وجمالاً لا ينتهي.</li>
+                    <li>لأن حبكِ نقي لا يتبدل مع الأيام والظروف.</li>
+                    <li>لأنني بكل بساطة لا أرى ولا أريد في هذه الدنيا سوى Zopaida ❤️.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- الصفحة 7: الرسالة -->
+        <div id="page7" class="page">
+            <div class="page-header">
+                <h2>رسالة من القلب ✉️</h2>
+                <p>إلى بطلة روايتي وأميرة قلبي</p>
+            </div>
+            <div class="letter-paper">
+                زوزايتي الغالية، وحبيبتي Zopaida,<br><br>
+                كل عام وأنتِ الخير لكل عام، وكل سنة وأنتِ منورة حياتي بأكملها بمناسبة عيد ميلادك العشرين.<br><br>
+                العشرون عاماً الماضية كانت مجرد تمهيد لتصبحي هذه الروح الجميلة الآسرة التي أسرت قلبي. أتمنى لكِ عاماً يشبه طهر قلبك، مليئاً بالنجاح والتفوق وتحقيق كل أمنية رسمتيها في خيالك.<br><br>
+                كوني دائماً واثقة أن مازنكِ بجانبكِ، يحميكِ ويحبكِ ويفخر بكِ في كل خطوة.<br><br>
+                <strong>المخلص لقلبكِ دائماً،<br>مازِنِكِ ❤️</strong>
+            </div>
+        </div>
+
+        <!-- شريط التنقل السفلي -->
+        <nav class="nav-bar">
+            <button class="nav-btn active" onclick="showPage(1, this)">
+                <span class="icon">🖼️</span>
+                <span>الذكرى</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(2, this)">
+                <span class="icon">📜</span>
+                <span>القصيدة</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(3, this)">
+                <span class="icon">🎂</span>
+                <span>التورتة</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(4, this)">
+                <span class="icon">📖</span>
+                <span>الفصول</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(5, this)">
+                <span class="icon">🍫</span>
+                <span>الكيندر</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(6, this)">
+                <span class="icon">💖</span>
+                <span>20 سبب</span>
+            </button>
+            <button class="nav-btn" onclick="showPage(7, this)">
+                <span class="icon">✉️</span>
+                <span>الرسالة</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        audio.volume = 1.0;
+
+        function forcePlayAudio() {
+            audio.play().then(() => {
+                document.getElementById('musicToggleBtn').innerText = '🎵';
+            }).catch(e => {
+                console.warn('Playback error:', e);
+            });
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('musicToggleBtn');
+            if (audio.paused) {
+                audio.play();
+                btn.innerText = '🎵';
+            } else {
+                audio.pause();
+                btn.innerText = '🔇';
+            }
+        }
+
+        function checkDOB() {
+            const raw = document.getElementById('dobInput').value.trim();
+            const input = raw.replace(/\s+/g, '');
+            const errorMsg = document.getElementById('errorMsg');
+
+            // تاريخ الميلاد (26 أغسطس 2006 أو 26/08/2006 أو 26-08 أو 2608)
+            const validDates = ["26082006", "26-08-2006", "26/08/2006", "2682006", "26-8-2006", "26/8/2006", "2608", "26-08", "26/08"];
+
+            if (validDates.includes(input) || input === "26082006") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app').style.display = 'block';
+                forcePlayAudio();
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        function showPage(pageNum, btn) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + pageNum).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let candlesExtinguished = 0;
+        function extinguishCandle(event) {
+            event.stopPropagation();
+            const flame = event.currentTarget.querySelector('.flame');
+            if (flame && flame.style.display !== 'none') {
+                flame.style.display = 'none';
+                candlesExtinguished++;
+                if (candlesExtinguished === 3) {
+                    document.getElementById('cakeMsg').innerText = 'أطفأتِ كل الشموع يا Zopaida! اضغطي الآن على التورتة لتقطيعها 🎂✨';
+                }
+            }
+        }
+
+        function cutCake() {
+            if (candlesExtinguished < 3) {
+                document.getElementById('cakeMsg').innerText = 'من فضلك أطفئي الشموع الثلاث أولاً يا Zopaida 🕯️!';
+            } else {
+                document.getElementById('cakeMsg').innerText = 'كل سنة وأنتِ طيبة يا أجمل زوزايتي في الكون! عيد ميلاد سعيد وعشرين سنة مليانة فرح وحب وسعادة ميخلصش أبداً ❤️🎂✨';
+            }
+        }
+
+        function toggleChapter(num) {
+            const body = document.getElementById('chap' + num);
+            if (body.style.display === 'block') {
+                body.style.display = 'none';
+            } else {
+                document.querySelectorAll('.chapter-body').forEach(b => b.style.display = 'none');
+                body.style.display = 'block';
+            }
+        }
+
+        let currentKinder = 1;
+        const totalKinder = 10;
+
+        function updateKinder() {
+            for (let i = 1; i <= totalKinder; i++) {
+                document.getElementById('kCard' + i).classList.remove('current');
+            }
+            document.getElementById('kCard' + currentKinder).classList.add('current');
+            document.getElementById('kinderCounter').innerText = 'علبة ' + currentKinder + ' من ' + totalKinder;
+        }
+
+        function nextKinder() {
+            currentKinder++;
+            if (currentKinder > totalKinder) {
+                currentKinder = 1;
+            }
+            updateKinder();
+        }
+
+        function prevKinder() {
+            currentKinder--;
+            if (currentKinder < 1) {
+                currentKinder = totalKinder;
+            }
+            updateKinder();
+        }
+    </script>
+</body>
+</html>
